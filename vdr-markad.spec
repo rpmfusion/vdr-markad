@@ -1,18 +1,10 @@
-# Set vdr_version based on Fedora version
-# Default
-%global vdr_version 2.7.7
-
-%if 0%{?fedora} == 43
-%global vdr_version 2.7.7
-%elif 0%{?fedora} == 44
-%global vdr_version 2.8.1
-%elif 0%{?fedora} > 44
-%global vdr_version 2.8.2
-%endif
+%global pname   markad
+# The plugin ABI is expressed through vdr(abi); don't export private .so provides.
+%global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-markad
-Version:        4.3.1
-Release:        2%{?dist}
+Version:        4.3.2
+Release:        1%{?dist}
 Summary:        Advanced commercial detection for VDR
 License:        GPL-2.0-or-later
 URL:            https://github.com/kfb77/vdr-plugin-markad
@@ -21,7 +13,7 @@ Source1:        %{name}.conf
 BuildRequires:  make
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
-BuildRequires:  vdr-devel >= %{vdr_version}
+BuildRequires:  vdr-devel
 BuildRequires:  ffmpeg-devel >= 4.1
 BuildRequires:  doxygen
 Requires:       vdr(abi)%{?_isa} = %{vdr_apiversion}
@@ -38,7 +30,7 @@ The %{name}-doc package contains html documentation
 that use %{name}.
 
 %prep
-%autosetup -p 1 -n vdr-plugin-markad-%{version}
+%autosetup -p 1 -n vdr-plugin-%{pname}-%{version}
 
 sed -i -e 's|$(DESTDIR)/var/lib/markad|$(DESTDIR)%{vdr_vardir}/markad/|' command/Makefile
 sed -i -e 's|/LC_MESSAGES/markad.mo|/LC_MESSAGES/vdr-markad.mo|' command/Makefile
@@ -56,7 +48,7 @@ doxygen command/doxygen.conf
 
 install -dm 755 %{buildroot}%{vdr_plugindir}
 install -Dpm 644 %{SOURCE1} \
-  %{buildroot}%{_sysconfdir}/sysconfig/vdr-plugins.d/markad.conf
+  %{buildroot}%{_sysconfdir}/sysconfig/vdr-plugins.d/%{pname}.conf
 
 %find_lang %{name}
 
@@ -68,16 +60,19 @@ fi
 
 %files -f %{name}.lang
 %doc COPYING README HISTORY
-%config(noreplace) %{_sysconfdir}/sysconfig/vdr-plugins.d/markad.conf
+%config(noreplace) %{_sysconfdir}/sysconfig/vdr-plugins.d/%{pname}.conf
 %{_mandir}/man1/markad.1.*
 %{_bindir}/markad
-%{_libdir}/vdr/libvdr-markad.so.%{vdr_apiversion}
+%{vdr_libdir}/libvdr-%{pname}.so.%{vdr_apiversion}
 %{vdr_vardir}/markad/
 
 %files docs
 %doc html
 
 %changelog
+* Fri Oct 09 2026 Martin Gansser <martinkg@fedoraproject.org> - 4.3.2-1
+- Update to 4.3.2
+
 * Thu Sep 17 2026 Leigh Scott <leigh123linux@gmail.com> - 4.3.1-2
 - Rebuild for f45 ffmpeg9
 
