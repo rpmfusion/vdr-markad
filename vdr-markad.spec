@@ -3,7 +3,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-markad
-Version:        4.3.3
+Version:        4.3.4
 Release:        1%{?dist}
 Summary:        Advanced commercial detection for VDR
 License:        GPL-2.0-or-later
@@ -70,6 +70,9 @@ fi
 %doc html
 
 %changelog
+* Fri Dec 25 2026 Martin Gansser <martinkg@fedoraproject.org> - 4.3.4-1
+- Update to 4.3.4
+
 * Mon Nov 30 2026 Martin Gansser <martinkg@fedoraproject.org> - 4.3.3-1
 - Update to 4.3.3
 
